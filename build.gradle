@@ -4,9 +4,9 @@ plugins {
 
 defaultTasks 'build'
 
-sourceCompatibility = '17'
-targetCompatibility = '17'
-version = '2.0'
+group = 'com.github.roborescue'
+
+version = '2.1'
 
 def getDateTime() {
   new Date().format('yyyyMMddHHmmss', TimeZone.getTimeZone('UTC'))
@@ -52,11 +52,17 @@ clean {
   }
 }
 
+tasks.withType(JavaCompile).configureEach {
+  options.release = 21
+  options.encoding = 'UTF-8'
+  options.compilerArgs += [ '-Xlint:deprecation' ]
+}
+
 task launch(type: JavaExec) {
   classpath = files('lib')
   classpath += files('.')
   classpath += sourceSets.main.runtimeClasspath
   mainClass = 'sampleagent.LaunchSampleAgents'
-  maxHeapSize = '2048m'
+  maxHeapSize = '4096m'
   jvmArgs '-Dlog4j.log.dir=logs'
 }
